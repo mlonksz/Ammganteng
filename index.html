@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tik Tak Top Course</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI",sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      color:white;
+    }
+
+    nav{
+      background:#1f2933;
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:1000;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 60px;
+    }
+
+    nav h1{font-size:22px}
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    nav ul li{
+      cursor:pointer;
+    }
+
+    nav ul li:hover{
+      text-decoration:underline;
+    }
+
+    .hero{
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding-top:80px;
+    }
+
+    .hero-box{
+      background:rgba(0,0,0,.25);
+      padding:60px;
+      border-radius:18px;
+      text-align:center;
+      max-width:720px;
+    }
+
+    .hero-box h2{
+      font-size:38px;
+      margin-bottom:15px;
+    }
+
+    .hero-box p{
+      margin-bottom:25px;
+    }
+
+    .hero-box button{
+      padding:12px 30px;
+      border:none;
+      border-radius:10px;
+      background:white;
+      color:#2563eb;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    section{
+      padding:90px 60px;
+      display:none;
+    }
+
+    section.active{
+      display:block;
+      animation:fade .6s ease;
+    }
+
+    @keyframes fade{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .card{
+      background:white;
+      color:#111;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+      transition:.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    .card-body{
+      padding:18px;
+    }
+
+    form{
+      background:white;
+      color:#111;
+      max-width:520px;
+      margin:auto;
+      padding:35px;
+      border-radius:18px;
+    }
+
+    form input,form select,form textarea{
+      width:100%;
+      padding:11px;
+      margin-bottom:15px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    form button{
+      width:100%;
+      padding:12px;
+      background:#2563eb;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    footer{
+      background:#1f2933;
+      text-align:center;
+      padding:25px;
+      margin-top:60px;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <div style="display:flex; align-items:center; gap:12px;">
+    <img src="logo.webp" alt="Logo Tik Tak Top" style="height:40px;">
+    <h1>Tik Tak Top</h1>
+  </div>
+
+  <ul>
+    <li onclick="showPage('home')">Home</li>
+    <li onclick="showPage('about')">About</li>
+    <li onclick="showPage('layanan')">Layanan</li>
+    <li onclick="showPage('koleksi')">Koleksi</li>
+    <li onclick="showPage('daftar')">Daftar</li>
+  </ul>
+</nav>
+
+
+<div class="hero" id="home">
+  <div class="hero-box">
+    <h2>Selamat Datang di<br>Tik Tak Top Course</h2>
+    <p>Platform belajar skill digital terbaik untuk masa depan gemilang</p>
+    <button onclick="showPage('daftar')">Daftar Sekarang →</button>
+  </div>
+</div>
+
+<section id="about">
+  <h2>Tentang Kami</h2>
+  <p style="margin-top:15px">
+    Tik Tak Top Course adalah lembaga kursus komputer yang menyediakan
+    pelatihan teknologi dan keterampilan digital dengan metode modern
+    dan praktis.
+  </p>
+</section>
+
+<section id="layanan">
+  <h2>Program Kursus</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+      <div class="card-body">
+        <h3>Web Programming</h3>
+        <p>HTML, CSS, dan JavaScript dari dasar.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c">
+      <div class="card-body">
+        <h3>Python & Data</h3>
+        <p>Pemrograman Python dan analisis data.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71">
+      <div class="card-body">
+        <h3>Excel & Bisnis</h3>
+        <p>Pengolahan dan visualisasi data bisnis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KOLEKSI KEGIATAN (DESKRIPSI SUDAH DISESUAIKAN) -->
+<section id="koleksi">
+  <h2>Koleksi Kegiatan</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7">
+      <div class="card-body">
+        <h3>Kelas Dasar Web</h3>
+        <p>Pengenalan dasar pembuatan website menggunakan HTML dan CSS untuk pemula.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c">
+      <div class="card-body">
+        <h3>Kelas Python Pemula</h3>
+        <p>Pembelajaran logika pemrograman Python dari nol hingga memahami dasar sintaks.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+      <div class="card-body">
+        <h3>Kelas Excel untuk Data</h3>
+        <p>Pelatihan pengolahan data menggunakan Microsoft Excel untuk kebutuhan analisis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="daftar">
+  <h2>Form Pendaftaran</h2>
+
+    <form name ="formDaftar">
+        <input type="text" name="nama" placeholder="Nama Lengkap" required>
+        <input type="text" name="nik" placeholder="NIK / NIS" required>
+        <input type="text" name="whatsapp" placeholder="Nomor WhatsApp" required>
+
+        <select name="program" required>
+            <option value="">Pilih Program Kursus</option>
+            <option>Web Programming</option>
+            <option>Python & Data</option>
+            <option>Excel & Bisnis</option>
+        </select>
+
+        <textarea name="alamat" rows="3" placeholder="Alamat Lengkap" required></textarea>
+
+        <button type="submit">Kirim Pendaftaran</button>
+    </form>
+
+</section>
+
+<footer>
+  © 2025 Tik Tak Top Course | Sistem Informasi Manajemen
+</footer>
+
+<script>
+  function showPage(id){
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+    if(document.getElementById(id)){
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({top:document.getElementById(id).offsetTop-70,behavior:"smooth"});
+    }
+  }
+</script> 
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbydBdIeXFaZ2GdxaxqhcAJyVEdZnz2L9BGyBURJIYoFn2IhYOaKreQDV6Gy8KPeU8uH/exec'
+    const form = document.forms['formDaftar']
+
+    form.addEventListener('submit', e => {
+      e.preventDefault()
+      fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+        .then(response => console.log('Success!', response))
+        .catch(error => console.error('Error!', error.message))
+    })
+</script>
+</body>
+</html>
